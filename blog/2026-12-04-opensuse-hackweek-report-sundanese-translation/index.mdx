@@ -1,0 +1,214 @@
+---
+layout: post
+title: openSUSE Hack Week 26 - Sundanese Localization for Various openSUSE Web Apps
+type: post
+date: 2026-12-04 21:54:00 +07:00
+published: true
+categories: opensuse
+tags: [opensuse, hackweek, l10n, report]
+authors: sendy
+comments: true
+---
+
+![Suku Sunda](./_assets/suku-sunda.webp)
+
+Foto: Getty Images/Yamtono_Sardi
+
+I completed openSUSE Hack Week 26 with [Translation for few openSUSE websites (and projects) in Sundanese (and Javanese).](https://hackweek.opensuse.org/projects/translation-for-few-opensuse-websites-and-projects-in-sundanese-and-javanese)
+project, as my own goal is to reserve _Basa Sunda_ existence in any surface, including but not limited to software.
+
+## About Sundanese / Basa Sunda
+
+The **Sundanese** are the indigenous people of the western part of Java, Indonesia. Their homeland covers most of
+**West Java** and **Banten**, with large communities across the archipelago. With more than
+**36 million people** recorded in the 2010 census, they are Indonesia’s second-largest ethnic group after the Javanese.
+
+**Basa Sunda** is an Austronesian language. In modern daily life it is written with the Latin alphabet, including two
+additional vowels that English does not have: **é** (as in *saré*) and **eu** (as in *seueur*). The traditional **Aksara Sunda**
+script is also part of the language’s heritage and is standardized in Unicode.
+
+Like many languages in the region, Sundanese has several regional varieties. For this localization we used the
+**Priangan/Bandung** variety with **Lemes** register with additional modification to fit as day-to-day conversation,
+so the translation is still respectful for older and still easy to understand in public communication and the one most likely to feel
+familiar to a broad Sundanese audience.
+
+<!-- truncate -->
+
+## A language of layers
+
+The most important thing to understand about Sundanese is that it is multi-register language and multi-levels language known
+as **undak-usuk basa**:
+
+| Register          | Used with                                                                     | Tone Character                |
+| ----------------- | ----------------------------------------------------------------------------- | ----------------------------- |
+| **Loma**          | peers, close friends, younger people, everyday conversation                   | warm, direct, familiar        |
+| **Lemes**         | strangers, elders, teachers, customers                                        | polite, careful, respectful   |
+| **Cohag / kasar** | anger, raw banter, intimate street speech                                     | blunt, rough — not used here  |
+
+:::info
+
+There are another level in **Lemes** register, that is **Lemes Pisan** and used for formal and ceremonies events or for highly respected figures.
+
+:::
+
+Crucially, *lemes* itself has a direction. Some words are **lemes keur sorangan**, polite forms used for yourself, and
+others are **lemes keur batur**, honorific forms used for the person you respect.
+
+| English   | Loma      | Lemes for self  | Lemes for other       |
+| --------- | --------- | --------------- | --------------------- |
+| eat       | `dahar`   | `neda`          | `tuang`               |
+| go        | `indit`   | `mios`          | `angkat`              |
+| arrive    | `datang`  | `dongkap`       | `sumping`             |
+| have      | `boga`    | `gaduh`         | `kagungan`            |
+| give      | `méré`    | `maparin`       | `maparin` / `masihan` |
+| receive   | `meunang` | `nampi`         | `nampi`               |
+
+This gives rise to what linguists sometimes call the **golden direction rule**: never elevate yourself with the honorific
+form, and never humble the person you are addressing with the self form.
+
+- ❌ `Abdi badé tuang.` — “I will eat,” but using the honorific form for the other person.
+- ✅ `Abdi badé neda.` — “I will eat,” with the humble self form.
+- ❌ `Anjeun parantos neda?` — “Have you eaten?” but using the humble self form for the addressee.
+- ✅ `Anjeun parantos tuang?` — “Have you eaten?” with the honorific form.
+
+For a software interface, this matters more than it first appears. When the UI says “your profile” or “you have earned a
+badge,” it is addressing the user. When it says “my profile” or “my teams,” it is speaking as the user. A good Sundanese
+translation has to keep track of who is acting, who is being addressed, and which direction the respect flows.
+
+## Why Basa Lemes for Kudos?
+
+We chose _Basa Lemes_, with _everyday polite conversation tone_ Sundanese, rather than _Loma_ or _Lemes Pisan_
+(Lemes Pisan is same level as _Krama Inggil_ in Javanese).
+
+_Loma_ would have been friendly and compact, but a community product that deals with recognition, invitations, and public
+profiles benefits from a little more care. _Lemes Pisan_ would have been too ceremonial, it is beautiful in a speech,
+but heavy in a navigation bar and not approachable for common and younger audience.
+
+Lemes gave us the middle ground, it is respectful enough for strangers and community, warm and welcoming enough to newcomers.
+
+We also chose `abdi` for "I / my" rather than the more formal `sim kuring`. Both are polite, but `sim kuring` is
+the language of letters, speeches, and formal deference and also cost more characters. In a UI, `Tim Sim Kuring` and
+`Profil Sim Kuring` start to feel stiff and requires more characters in UI. `Tim Abdi` and `Profil Abdi` are polite,
+natural, and short enough for a button and navigation. We also share similar word with Basa Jawa as `kawula` (`kula` in
+Basa Jawa), but `kawula` is way too formal than `sim kuring`, it is used if we are having conversation with a most
+respected person such as state leader, teacher and even a king.
+
+## How we Translate
+
+### Filling the Glossary First
+
+| English             | Sundanese                             |
+| ------------------- | ------------------------------------- |
+| Kudos               | **Kudos** (kept as the product term)  |
+| badge               | **lencana**                           |
+| team                | **tim**                               |
+| event               | **acara**                             |
+| booth               | **stan**                              |
+| recognition         | **pangajén**                          |
+| invitation          | **uleman**                            |
+| approval            | **satujuan**                          |
+| to claim a badge    | **ngakukeun**                         |
+| to give / receive   | **maparin / nampi**                   |
+| to have             | **kagungan**                          |
+| accept              | **tarima**                            |
+| decline             | **tampik**                            |
+
+:::info[note]
+
+- Kudos stays Kudos, It is the product’s name, a loanword the community already uses, and translating it would make
+  the interface less clear and the product name become bias.
+- The _lemes_ word for `accept` is actually `tampi`, but I chose to use `tarima` because the word for `decline` have
+  similar spelling as it is `tampik`, it is non issue when the word is spoken, we can hear the distinct difference between
+  those words as `k` is kept spelled (unlike in Javanese, the letter `k` as last character often not spelled). The issue
+  for text or UI is it will confuse some users as they will see `tampi` and `tampik` sitting side-by-side.
+
+:::
+
+### Writing in Sundanese Context
+
+The goal was never to preserve English word order. Sundanese has its own rhythm, its own relative pronoun (`anu`), its
+own connectors (`sareng`, `kanggo`, `supados`, `dugi ka`), and its own polite particles (`punten`, `mangga`,
+`hatur nuhun`, `wilujeng sumping`).
+
+A literal translation can be grammatically correct and still sound like a machine wrote it. We restructured sentences
+so they read as Sundanese, not as English wearing a Sundanese dictionary.
+
+We also avoided Indonesian calques. For example, "follow" in a social sense is not the same as physically following
+someone. The interface uses `piluan` / `ngiluan`, not a literal "tail behind" verb as `nuturkeun`. "Recognition" became `pangajén`,
+appreciation, valuing, rather than a cold bureaucratic term in `panghargaan`.
+
+In some words that are too technical and not available in Sundanese, the fallback is to word from Bahasa Indonesia, and
+English as last resort.
+
+### Compare it with Javanese / Basa Jawa
+
+As I live in Yogyakarta that use Javanese or _Basa Jawa_, I learnt that this two language often shares context and words,
+I can pick a phrase that already translated in _Basa Jawa_, find the matching word in _Basa Sunda_, and apply it. Even some
+words are the same the way we write!
+
+| English     | Basa Jawa   | Basa Sunda    |
+| ----------- | ----------- | ------------- |
+| All         | Sedaya      | Sadaya        |
+| Badges      | Lencana     | Lencana       |
+| Invitation  | Uleman      | Uleman        |
+| Try         | Cobi        | Cobi / Cobian |
+| All         | Sadaya      | Sadaya        |
+
+
+## Challenges
+
+Sundanese politeness is relational, a phrase that is perfect for a close colleague can feel cold to a stranger, and a
+phrase that is beautifully respectful in a letter can feel bloated and too long in a button. UI copy has to be short,
+but Sundanese politeness often wants to add a little care to sounds beautiful and welcoming. We had to choose when to be
+brief and when to let the language breathe.
+
+Social-graph terms were another challenge. "Follower" and "following” do not map neatly onto a single everyday Sundanese
+word, literal options can sound like "audience" or "people who join". We treated those terms as product vocabulary, not
+as dictionary entries, and chose forms that make sense in context. In Bahasa Indonesia, "follower" can be translated to
+`pengikut`, meanwhile "following" is `mengikuti`, and for Basa Sunda it is a different thing, "follower" already have
+more fit term with `pamiarsa`, meaning "people who follow the content and events", "following" is translated to `miluan`.
+But why not `pamilu`? No, we don't have that word in Basa Sunda, and it might confused with `PEMILU` (Pemilihan Umum / General Election).
+
+And then there is the oldest translation problem, every language has words that look equivalent but carry different
+weight. `Pangajén` is more polite than `Pangakuan` for "recognition". `Uleman` is more personal than `Undangan` for
+"invitation", `Kagungan` says "you have" in a way that acknowledges the person, not just the object.
+
+## Why this matters
+
+Localization is often treated as a checklist like boba as your topping on your matcha drink, to add a language, ship it
+and move on. What I want to do is to preserve the language, the heritage that carries a history, childhood memory for some,
+a way of showing respect, and the more important is I am having fun when doing it.
+
+For Sundanese speakers, seeing a community product speak their language, _Basa Sunda_, is a small form of recognition in
+itself. It says "You are not a translation target. You are part of the community".
+
+## The Projects
+
+- DONE: [Kudos](https://kudos.opensuse.org/)
+- IN PROGRESS: [Landing Page](https://www.opensuse.org/) -> You can see and review the
+  [PR here](https://github.com/openSUSE/landing-page/pull/330)
+- More coming: [openSUSE Weblate - sendz](https://l10n.opensuse.org/user/sendz/)
+
+## Tools
+
+As I live in Yogyakarta which use **Javanese** language here, it is more additional challenge as **Basa Sunda** become
+my second everyday language after **Bahasa Indonesia**, many of the words are lost and I can't remember some, like `Tepas`,
+`Pangajén` and `Maparin`, so I use multiple translation tools
+
+- [SundaDigi](https://sundadigi.com)
+- [Google Translate](https://translate.google.com)
+- [DeepSeek](https://platform.deepseek.com/) + [opencode](https://opencode.ai/) +
+  [Sundanese Javanese Translation Skill](https://www.skills.sh/jimedranddotorg/sundanese-javanese-translation) and
+  manually validated
+
+### Credits
+
+I want to say thank you to
+
+- [Siska Iskandar](https://www.linkedin.com/in/seketika/), my wife that helped me to reckon some words that buried deep
+  down in my memory, push me to join the event, and for creating whole week
+  [Hack Week 26 Tech Talk Event](https://hackweek.opensuse.org/26/projects/opensuse-campus-outreach-and-tech-talks-in-indonesia)
+- [James Ed Randson](https://en.opensuse.org/User:Jimed-rand) to provide the Sundanese Javanese Translation Skill that
+  I mentioned above, and for setup the project
+  [Hack Week 26 SU - JV Translation Project](https://hackweek.opensuse.org/26/projects/translation-for-few-opensuse-websites-and-projects-in-sundanese-and-javanese)
+- [PLAI BMD](https://plai.ac.id/) for hosted the event whole week
