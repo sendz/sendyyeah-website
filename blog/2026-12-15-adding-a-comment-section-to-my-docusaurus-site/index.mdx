@@ -11,6 +11,8 @@ comments: true
 description: How I added a discussion section to a static Docusaurus site with Cloudflare Pages Functions, D1, and Turnstile.
 ---
 
+![Preview of Comment Form](./_assets/comment-form.png)
+
 Since I migrated my blog from WordPress into static-generated website, adding comment form for discussion is a bit challenging. I tried to integrate [Disqus](https://disqus.com/) on Jekyll
 but failed, and moved to [Facebook Comments](https://developers.facebook.com/products/social-plugins/comments) and survive until I moved to [Docusaurus](https://docusaurus.io/),
 and I haven't integrate anything yet ever since. Today, I tried to create the comments section!
@@ -19,6 +21,8 @@ and I haven't integrate anything yet ever since. Today, I tried to create the co
 I have migrated the web page from Vercel to Cloudflare Pages, and I think the solutions should be simple and exist in Cloudflare ecosystem. The comment form sends requests to a small 
 API running on Cloudflare Pages Functions and the comments are stored in D1 Database. For handling spam and bot check, I can use Cloudflare Turnstile for simple solutions.
 So I can keep a few things simple, comments should live next to the post, the site should not need a separate server.
+
+<!-- truncate -->
 
 ## What the comment section does
 
