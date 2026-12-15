@@ -59,6 +59,12 @@ const works: Work[] = [
 
 const talks: Talk[] = [
   {
+    year: "2026",
+    venue: "openSUSE Asia Summit 2026",
+    title: "From Steam to Epic: A Practical Guide to Linux Gaming",
+    href: "https://opensuse.github.io/slides/presentations/opensuse-asia-summit-2026-year-of-linux-gaming-from-steam-to-epic-a-pra-sendy-aditya-suryana.pdf",
+  },
+  {
     year: "2023",
     venue: "UbuCon Asia 2023 · Solo, Indonesia",
     title: "Build Your Own Custom Mechanical Keyboard in Ubuntu",
