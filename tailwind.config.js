@@ -13,7 +13,7 @@ module.exports = {
   },
   daisyui: {
     prefix: "daisy-",
-    darkTheme: "dark",
+    darkTheme: false,
     themes: [
       {
         light: {
