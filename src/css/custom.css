@@ -161,7 +161,24 @@ body {
 .navbar {
   min-height: var(--ifm-navbar-height);
   border-bottom: 1px solid var(--line);
-  background: var(--bg);
+  background: transparent;
+}
+
+/*
+ * Apply the blur on a pseudo-element instead of the navbar itself.
+ * Docusaurus renders the mobile sidebar inside .navbar; a backdrop-filter on
+ * the navbar would make it the containing block for the fixed-position
+ * sidebar and collapse the menu panel to the navbar's height.
+ */
+.navbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  pointer-events: none;
 }
 
 .navbar__inner {
