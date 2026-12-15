@@ -68,6 +68,7 @@ const talks: Talk[] = [
     year: "2023",
     venue: "UbuCon Asia 2023 · Solo, Indonesia",
     title: "Build Your Own Custom Mechanical Keyboard in Ubuntu",
+    href: "https://louca2024.libreoffice.id/sessions/?id=18",
   },
   {
     year: "2017",
