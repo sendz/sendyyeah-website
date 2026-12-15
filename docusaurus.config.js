@@ -5,11 +5,12 @@ require("dotenv").config();
  const {themes} = require('prism-react-renderer');
  const lightTheme = themes.github;
  const darkTheme = themes.dracula;
+ const recentPostsPlugin = require('./plugins/recent-posts');
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'Sendy',
-  tagline: 'A web frontend developer and maker based in Indonesia. Love to build things that usable for people.',
+  tagline: 'Web frontend developer and mechanical keyboard maker based in Indonesia.',
   favicon: 'img/favicon.ico',
 
   // Set the production url of your site here
@@ -45,18 +46,10 @@ const config = {
       ({
         docs: {
           sidebarPath: require.resolve('./sidebars.js'),
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
-          editUrl:
-            'https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/',
         },
         blog: {
           showReadingTime: true,
           blogSidebarCount: 5,
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
-          editUrl:
-            'https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/',
         },
         theme: {
           customCss: require.resolve('./src/css/custom.css'),
@@ -68,13 +61,10 @@ const config = {
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
-      announcementBar: {
-        id: 'support_us',
-        content:
-          'Migration is in progress, please go to <a target="_blank" rel="noopener noreferrer" href="https://blog.sendyyeah.com/">blog.sendyyeah.com</a> for older content',
-        backgroundColor: '#fafbfc',
-        textColor: '#091E42',
-        isCloseable: true,
+      colorMode: {
+        defaultMode: 'light',
+        disableSwitch: false,
+        respectPrefersColorScheme: true,
       },
       // Replace with your project's social card
       image: 'img/docusaurus-social-card.jpg',
@@ -98,8 +88,7 @@ const config = {
             items: [
               {
                 label: 'Euy 40 Keyboard',
-                docId: 'euy-keyboard',
-                to: 'euy-keyboard',
+                to: '/euy-keyboard',
               }
             ]
           },
@@ -116,40 +105,47 @@ const config = {
         ],
       },
       footer: {
-        style: 'dark',
+        style: 'light',
         links: [
           {
-            title: 'Docs',
+            title: 'Explore',
             items: [
               {
                 label: 'Tutorial',
                 to: '/docs/intro',
               },
-            ],
-          },
-          {
-            title: 'Community',
-            items: [
-              {
-                label: 'Discord',
-                href: 'https://discord.gg/5MQxgv6U',
-              },
-              {
-                label: 'Twitter',
-                href: 'https://twitter.com/sendyyeah',
-              },
-            ],
-          },
-          {
-            title: 'More',
-            items: [
               {
                 label: 'Blog',
                 to: '/blog',
               },
               {
+                label: 'The Lazy Projects',
+                to: '/the-lazy-projects',
+              },
+              {
+                label: 'About',
+                to: '/about',
+              },
+            ],
+          },
+          {
+            title: 'Elsewhere',
+            items: [
+              {
                 label: 'GitHub',
                 href: 'https://github.com/sendz',
+              },
+              {
+                label: 'Twitter',
+                href: 'https://twitter.com/sendyyeah',
+              },
+              {
+                label: 'Discord',
+                href: 'https://discord.gg/5MQxgv6U',
+              },
+              {
+                label: 'Email',
+                href: 'mailto:sendy.a.suryana@gmail.com',
               },
             ],
           },
@@ -168,6 +164,7 @@ const config = {
     }),
 
     plugins: [
+      recentPostsPlugin,
       async function myPlugin(context, options) {
         return {
           name: "docusaurus-tailwindcss",

@@ -1,40 +1,773 @@
-/* https://dev.to/sajclarke_62/using-tailwindcss-v3-in-docusaurus-in-5-steps-5c26 */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
- */
+/* ==========================================================================
+   Design tokens
+   ========================================================================== */
 
-/* You can override the default Infima variables here. */
 :root {
-  --ifm-color-primary: #2e8555;
-  --ifm-color-primary-dark: #29784c;
-  --ifm-color-primary-darker: #277148;
-  --ifm-color-primary-darkest: #205d3b;
-  --ifm-color-primary-light: #33925d;
-  --ifm-color-primary-lighter: #359962;
-  --ifm-color-primary-lightest: #3cad6e;
-  --ifm-code-font-size: 95%;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+  color-scheme: light;
+
+  --bg: #faf7f2;
+  --surface: #f2ede5;
+  --surface-2: #eae3d8;
+  --ink: #221f1a;
+  --muted: #6c6458;
+  --line: #e4dcd0;
+  --line-strong: #cfc5b6;
+  --accent: #a8432a;
+  --accent-strong: #88331d;
+  --accent-soft: #f1d8ce;
+  --on-accent: #ffffff;
+  --shadow-color: 35 25 15;
+
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+
+  --ifm-color-primary: #a8432a;
+  --ifm-color-primary-dark: #973c26;
+  --ifm-color-primary-darker: #88331d;
+  --ifm-color-primary-darkest: #702a18;
+  --ifm-color-primary-light: #b44e33;
+  --ifm-color-primary-lighter: #bd5940;
+  --ifm-color-primary-lightest: #ce765f;
+
+  --ifm-font-family-base: var(--font-sans);
+  --ifm-font-family-monospace: var(--font-mono);
+  --ifm-font-color-base: var(--ink);
+  --ifm-font-color-secondary: var(--muted);
+  --ifm-color-content: var(--ink);
+  --ifm-color-content-secondary: var(--muted);
+  --ifm-background-color: var(--bg);
+  --ifm-background-surface-color: var(--surface);
+  --ifm-card-background-color: var(--surface);
+  --ifm-link-color: var(--accent);
+  --ifm-link-hover-color: var(--accent-strong);
+  --ifm-heading-color: var(--ink);
+  --ifm-heading-font-weight: 700;
+  --ifm-font-weight-semibold: 600;
+  --ifm-line-height-base: 1.7;
+  --ifm-global-radius: 0.55rem;
+  --ifm-code-font-size: 90%;
+  --ifm-code-background: var(--surface-2);
+  --ifm-pre-background: #f0eae0;
+  --ifm-pre-color: var(--ink);
+  --ifm-pre-padding: 16px;
+  --ifm-hr-background-color: var(--line);
+  --ifm-blockquote-color: var(--muted);
+  --ifm-blockquote-border-color: var(--accent);
+  --ifm-container-width-xl: 1180px;
+
+  --ifm-navbar-background-color: var(--bg);
+  --ifm-navbar-shadow: none;
+  --ifm-navbar-link-color: var(--ink);
+  --ifm-navbar-link-hover-color: var(--accent);
+  --ifm-navbar-height: 4rem;
+
+  --ifm-menu-color: var(--muted);
+  --ifm-menu-color-active: var(--accent);
+  --ifm-menu-color-background-hover: var(--surface);
+  --ifm-menu-color-background-active: var(--accent-soft);
+  --ifm-menu-link-padding-vertical: 0.42rem;
+  --ifm-menu-link-padding-horizontal: 0.65rem;
+
+  --ifm-toc-border-color: var(--line);
+  --ifm-toc-link-color: var(--muted);
+  --ifm-breadcrumb-color-active: var(--accent);
+  --ifm-breadcrumb-item-background-active: var(--surface);
+  --ifm-breadcrumb-border-radius: 0.4rem;
+
+  --ifm-table-border-color: var(--line);
+  --ifm-table-background: transparent;
+  --ifm-table-head-background: var(--surface);
+  --ifm-table-head-color: var(--ink);
+  --ifm-table-stripe-background: color-mix(in srgb, var(--surface) 55%, transparent);
+  --ifm-table-cell-padding: 0.7rem 0.85rem;
+
+  --ifm-footer-background-color: var(--surface);
+  --ifm-footer-color: var(--muted);
+  --ifm-footer-link-color: var(--ink);
+  --ifm-footer-link-hover-color: var(--accent);
+  --ifm-footer-title-color: var(--ink);
+
+  --ifm-color-emphasis-200: var(--surface-2);
+  --ifm-color-emphasis-300: var(--line);
+  --docusaurus-highlighted-code-line-bg: rgb(168 67 42 / 0.09);
 }
 
-/* For readability concerns, you should choose a lighter palette in dark mode. */
-[data-theme='dark'] {
-  --ifm-color-primary: #25c2a0;
-  --ifm-color-primary-dark: #21af90;
-  --ifm-color-primary-darker: #1fa588;
-  --ifm-color-primary-darkest: #1a8870;
-  --ifm-color-primary-light: #29d5b0;
-  --ifm-color-primary-lighter: #32d8b4;
-  --ifm-color-primary-lightest: #4fddbf;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #171512;
+  --surface: #201d19;
+  --surface-2: #29251f;
+  --ink: #f2ede4;
+  --muted: #b0a698;
+  --line: #342f28;
+  --line-strong: #4a4339;
+  --accent: #e68863;
+  --accent-strong: #f09c7b;
+  --accent-soft: rgb(230 136 99 / 0.16);
+  --on-accent: #171512;
+  --shadow-color: 0 0 0;
+
+  --ifm-color-primary: #e68863;
+  --ifm-color-primary-dark: #d67b58;
+  --ifm-color-primary-darker: #cb7250;
+  --ifm-color-primary-darkest: #ad5e41;
+  --ifm-color-primary-light: #ef9774;
+  --ifm-color-primary-lighter: #f2a181;
+  --ifm-color-primary-lightest: #f6b79d;
+
+  --ifm-pre-background: #12110f;
+  --docusaurus-highlighted-code-line-bg: rgb(230 136 99 / 0.13);
 }
 
-.footer__link-item {
-  display: flex;
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Navbar
+   ========================================================================== */
+
+.navbar {
+  min-height: var(--ifm-navbar-height);
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.navbar__inner {
+  gap: 0.5rem;
+}
+
+.navbar__brand {
+  gap: 0.55rem;
+  color: var(--ink);
+  font-size: 1.06rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.navbar__brand:hover {
+  color: var(--accent);
+}
+
+.navbar__brand::before {
+  content: "";
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  background: var(--accent);
+  box-shadow: 3px 3px 0 var(--accent-soft);
+  transform: translateY(-1px);
+}
+
+.navbar__link {
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: color 0.16s ease;
+}
+
+.navbar__link:hover,
+.navbar__link--active {
+  color: var(--ink);
+}
+
+.navbar__link--active {
+  color: var(--accent);
+}
+
+.navbar__item.dropdown .navbar__link::after {
+  border-color: currentColor transparent transparent;
+}
+
+.navbar-sidebar {
+  background: var(--bg);
+}
+
+.navbar-sidebar__brand {
+  border-bottom: 1px solid var(--line);
+  box-shadow: none;
+}
+
+.navbar-sidebar__items {
+  background: var(--bg);
+}
+
+.navbar-sidebar .menu__link {
+  color: var(--ink);
+}
+
+.navbar-sidebar .menu__link--active {
+  color: var(--accent);
+}
+
+.navbar [class*="toggleButton"]:hover {
+  background: var(--surface-2);
+}
+
+.navbar__items--right {
+  padding-right: 0;
+}
+
+/* Docusaurus hides the colour mode toggle on small screens by default. */
+@media (max-width: 996px) {
+  .navbar [class*="colorModeToggle"] {
+    display: flex;
+  }
+}
+
+.dropdown__menu {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: 0 18px 40px -24px rgb(var(--shadow-color) / 0.45);
+}
+
+.dropdown__link {
+  border-radius: 7px;
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+
+.dropdown__link:hover,
+.dropdown__link--active {
+  background: var(--surface);
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.footer {
+  --ifm-footer-background-color: var(--surface);
+  --ifm-footer-color: var(--muted);
+  --ifm-footer-link-color: var(--ink);
+  --ifm-footer-link-hover-color: var(--accent);
+  --ifm-footer-title-color: var(--muted);
+  padding: 3.5rem 0 1.75rem;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.footer .footer__title {
+  margin-bottom: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.footer .footer__link-item {
+  display: inline-flex;
   align-items: center;
+  gap: 0.35rem;
+  padding: 0.16rem 0;
+  color: var(--ink);
+  font-size: 0.92rem;
+  text-decoration: none;
+}
+
+.footer .footer__link-item:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.footer .footer__bottom {
+  margin-top: 2.5rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.82rem;
+  text-align: left;
+}
+
+/* ==========================================================================
+   Documentation
+   ========================================================================== */
+
+.theme-doc-sidebar-container {
+  border-right: 1px solid var(--line) !important;
+}
+
+.theme-doc-sidebar-menu {
+  padding: 0.85rem 0.6rem;
+  font-size: 0.9rem;
+}
+
+.menu__link {
+  border-radius: 8px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.menu__link:hover {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.menu__link--active,
+.menu__link--active:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.menu__list .menu__list {
+  margin-left: 0.35rem;
+  padding-left: 0.4rem;
+  border-left: 1px solid var(--line);
+}
+
+.menu__caret:hover {
+  background: var(--surface);
+}
+
+.theme-doc-toc-desktop .table-of-contents {
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--line);
+  font-size: 0.83rem;
+}
+
+.table-of-contents__link {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.table-of-contents__link:hover,
+.table-of-contents__link--active {
+  color: var(--accent);
+}
+
+.pagination-nav__link {
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  transition:
+    border-color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.pagination-nav__link:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.pagination-nav__sublabel {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pagination-nav__label {
+  color: var(--ink);
+  font-size: 0.96rem;
+  letter-spacing: -0.01em;
+}
+
+.breadcrumbs__link {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.breadcrumbs__item--active .breadcrumbs__link {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   Article typography (docs, blog, Markdown pages)
+   ========================================================================== */
+
+.markdown {
+  color: var(--ink);
+}
+
+.markdown h1,
+.markdown h2,
+.markdown h3,
+.markdown h4,
+.markdown h5,
+.markdown h6 {
+  color: var(--ink);
+  letter-spacing: -0.025em;
+  line-height: 1.22;
+}
+
+.markdown h1 {
+  font-size: clamp(2rem, 3.4vw, 2.65rem);
+  letter-spacing: -0.035em;
+}
+
+.markdown h2 {
+  margin-top: 2.5rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(1.4rem, 2.2vw, 1.7rem);
+}
+
+.markdown h3 {
+  margin-top: 2rem;
+  font-size: 1.24rem;
+}
+
+.markdown p,
+.markdown li {
+  line-height: 1.78;
+}
+
+.markdown a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  text-underline-offset: 3px;
+}
+
+.markdown a:hover {
+  color: var(--accent-strong);
+  text-decoration-color: currentColor;
+}
+
+.markdown strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.markdown hr {
+  height: 1px;
+  margin: 2.5rem 0;
+  border: 0;
+  background: var(--line);
+}
+
+.markdown img {
+  display: block;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.markdown blockquote {
+  margin: 1.75rem 0;
+  padding: 0.9rem 1.2rem;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 12px 12px 0;
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.markdown blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.markdown code {
+  padding: 0.12em 0.38em;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 0.88em;
+  vertical-align: baseline;
+}
+
+.markdown pre code {
+  border: 0;
+  background: transparent;
+}
+
+/* Code blocks */
+
+.theme-code-block {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--ifm-pre-background);
+  box-shadow: none;
+}
+
+.theme-code-block pre,
+pre.prism-code {
+  margin: 0;
+  padding: 16px !important;
+  background: transparent !important;
+}
+
+.theme-code-block pre code,
+pre.prism-code > code {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.theme-code-block [class*="codeBlockTitle"] {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.theme-code-block [class*="buttonGroup"] button:hover {
+  background: var(--surface-2);
+}
+
+/* Tables */
+
+.markdown table {
+  display: table;
+  width: 100%;
+  margin: 1.75rem 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 12px;
+  font-size: 0.92rem;
+}
+
+.markdown table thead,
+.markdown table tr:nth-child(2n) {
+  background: var(--surface);
+}
+
+.markdown table th,
+.markdown table td {
+  padding: 0.68rem 0.85rem;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  text-align: left;
+  vertical-align: top;
+}
+
+.markdown table th {
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.markdown table th:last-child,
+.markdown table td:last-child {
+  border-right: 0;
+}
+
+.markdown table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Admonitions */
+
+.theme-admonition {
+  margin: 1.75rem 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: none;
+}
+
+.theme-admonition.alert--info {
+  border-color: color-mix(in srgb, #3b82f6 32%, var(--line));
+  background: color-mix(in srgb, #3b82f6 7%, var(--surface));
+}
+
+.theme-admonition.alert--success {
+  border-color: color-mix(in srgb, #2f855a 32%, var(--line));
+  background: color-mix(in srgb, #2f855a 7%, var(--surface));
+}
+
+.theme-admonition.alert--warning {
+  border-color: color-mix(in srgb, #b7791f 35%, var(--line));
+  background: color-mix(in srgb, #b7791f 8%, var(--surface));
+}
+
+.theme-admonition.alert--danger {
+  border-color: color-mix(in srgb, #c53030 32%, var(--line));
+  background: color-mix(in srgb, #c53030 7%, var(--surface));
+}
+
+.theme-admonition [class*="admonitionHeading"] {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   Standalone Markdown pages (About, Euy keyboard, Lazy Projects)
+   ========================================================================== */
+
+.mdx-page main {
+  max-width: 1040px;
+  padding: 3rem 1.5rem 4rem;
+}
+
+.mdx-page main .row {
+  justify-content: center;
+}
+
+.mdx-page article {
+  max-width: 760px;
+}
+
+/* ==========================================================================
+   Blog
+   ========================================================================== */
+
+.blog-list-page article {
+  padding: clamp(1.4rem, 3.5vw, 2.25rem);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.blog-list-page article > header h2 {
+  margin-top: 0;
+  color: var(--ink);
+  font-size: clamp(1.45rem, 2.8vw, 1.95rem);
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+
+.blog-list-page article > header h2 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.blog-list-page article > header h2 a:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.blog-list-page article > header div,
+.blog-post-page article > header div {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.blog-list-page article .markdown {
+  margin-top: 1.25rem;
+}
+
+.blog-list-page article .markdown h2 {
+  border-bottom: 0;
+  font-size: 1.3rem;
+}
+
+.blog-list-page article footer {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.blog-list-page article footer a,
+.blog-post-page article footer a {
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-decoration: none;
+}
+
+.blog-list-page article footer a:hover,
+.blog-post-page article footer a:hover {
+  color: var(--accent);
+}
+
+.blog-post-page article > header {
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.blog-post-page article > header h1 {
+  margin-bottom: 0.25rem;
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  letter-spacing: -0.04em;
+}
+
+.blog-list-page aside,
+.blog-post-page aside {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.blog-list-page aside a,
+.blog-post-page aside a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.blog-list-page aside a:hover,
+.blog-post-page aside a:hover {
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   Misc
+   ========================================================================== */
+
+.pagination__item .pagination__link {
+  border-radius: 8px;
+}
+
+@media (max-width: 640px) {
+  .mdx-page main {
+    padding: 2rem 1.15rem 3rem;
+  }
+
+  .footer .footer__bottom {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
