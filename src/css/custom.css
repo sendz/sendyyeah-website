@@ -748,6 +748,43 @@ pre.prism-code > code {
   color: var(--accent);
 }
 
+.blog-list-page article footer a[aria-label^="Read more"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.68rem 1.05rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.blog-list-page article footer a[aria-label^="Read more"] b {
+  color: inherit;
+  font-weight: inherit;
+}
+
+.blog-list-page article footer a[aria-label^="Read more"]:hover {
+  background: var(--accent-strong);
+  color: var(--on-accent);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.blog-list-page article footer a[aria-label^="Read more"]:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
 .blog-post-page article > header {
   margin-bottom: 2rem;
   padding-bottom: 1.5rem;
