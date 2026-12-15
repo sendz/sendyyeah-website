@@ -54,6 +54,8 @@ const works: Work[] = [
     ),
     tags: ["Hardware", "Alice Layout", "RP2040", "KiCad"],
     image: "/img/euis.webp",
+    url: "/euis-keyboard",
+    linkLabel: "View project",
   },
 ];
 
@@ -110,7 +112,7 @@ function SectionIntro({
     <header className={styles.sectionHeader}>
       <div>
         <p className={styles.sectionLabel}>
-          <span>{index}</span>
+          <span aria-hidden="true">{index}</span>
           {label}
         </p>
         <h2 className={styles.sectionTitle}>{title}</h2>
@@ -253,7 +255,7 @@ export default function Home() {
             <div className={styles.aboutPanel}>
               <div>
                 <p className={styles.sectionLabel}>
-                  <span>03</span>
+                  <span aria-hidden="true">03</span>
                   About
                 </p>
                 <h2 className={styles.sectionTitle}>A bit about me</h2>

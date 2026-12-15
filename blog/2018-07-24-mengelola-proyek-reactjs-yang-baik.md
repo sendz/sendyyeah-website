@@ -22,7 +22,7 @@ Setelah setahun lebih menggunakan AngularJS untuk membuat aplikasi Web Frontend,
 
 > Catatan 3: Hasil akhir dari studi kasus ini belumlah sempurna, saya masih merasa ada hal yang kurang yang bisa diefisiensikan lagi, masih ada legacy code yang terasa masih semrawut, tapi untuk saat ini dengan paham saya yang menganut `get the shit done` dan `think simple`, pada _state_ saat ini saya rasa sudah cukup.
 
-### Permasalahan dalam membangun aplikasi
+## Permasalahan dalam membangun aplikasi
 
 Masalah dalam pengembangan aplikasi yang biasa terjadi dan dialami teman-teman developer memiliki pola yang mirip-mirip
 
@@ -38,7 +38,7 @@ Masalah dalam pengembangan aplikasi yang biasa terjadi dan dialami teman-teman d
 
 Ya, saya dan tim beberapa waktu yang lalu mengalami masalah ini, meski skalanya belum besar, tapi bersyukurlah karena belum besar, usaha yang dibutuhkan juga tidak terlalu besar. Kesempatan itu muncul saat tim desain mengajukan desain baru dari segi UI dan UX, saya melihat itu sebagai peluang untuk memperbaiki sedikit-demi sedikit masalah yang kami lakukan karena proyek kami tidak didesain dengan baik di awal.
 
-### Awal Perjalanan
+## Awal Perjalanan
 
 Saya beberapa kali menjelajah mesin pencarian, beberapa hal yang sering disebutkan dalam petunjuk awal untuk mengelola proyek ReactJS adalah _Thinking in React_ yang belum saya lakukan secara maksimal karena masih belum paham konsepnya. Selain itu, kami menginisiasi proyek ini dengan pengetahuan yang minim tentang ReactJS, istilahnya biar nyemplung sekalian basah lalu berenang.
 
@@ -101,7 +101,7 @@ Sekilas tidak ada yang salah, dalam tulisan [Nathanael Beisiegel](http://enginee
 1. File-Type First
 2. Feature First.
 
-#### File-Type First
+### File-Type First
 
 File-Type First _pattern_ secara sederhananya adalah mengatur berkas-berkas aplikasi menurut fungsinya, dan setiap jenis fungsi dari berkas-berkas disimpan di bawah satu folder induk, misal seluruh berkas yang berisi React Component akan berada di dalam `/components`, setiap berkas tooling akan berada di folder `/tools`, berkas _store_ untuk mobx ada di `/stores` atau untuk _reducers_ redux ada di folder `/reducers`. Contoh strukturnya adalah struktur proyek yang saya jabarkan di atas.
 
@@ -119,7 +119,7 @@ Di balik kelebihannya, ada beberapa kekurangan dengan pattern ini saat skala pro
 * Menjadikan kami melakukan hal yang tidak perlu karena memisahkan fungsi-fungsi ke modul baru yang sebenarnya tidak perlu karena hanya dipanggil sekali dan di satu tempat.
 * Susah dioptimasi dan jadi terlalu banyak magic trick di dalam code.
 
-#### Feature First
+### Feature First
 
 Terinspirasi dari konsep _Pods_-nya Ember, di mana semua file dikelompokkan menurut fiturnya dan menjadi _top-level folder_ dan setiap pod bisa berisi file apapun yang dibutuhkan oleh pod tersebut.
 
@@ -296,7 +296,7 @@ sehingga jika ada satu fitur yang ingin menggunakan ketiganya sekaligus, cukup _
 import { StatusApproved, StatusConfirmed, StatusRejected } from '../../components/Status'
 ```
 
-#### _Next Improvement_
+### _Next Improvement_
 
 Dengan struktur proyek baru seperti ini, banyak hal yang bisa kita lakukan untuk penyempurnaan, misal dengan menyematkan pattern MVP (Model-View-Presenter) atau MVVM (Model-View-ViewModel), atau bahkan MVW (Model-View-Whatever) jika memang dibutuhkan yang mungkin akan kami lakukan kedepannya.
 

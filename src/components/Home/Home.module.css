@@ -95,6 +95,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
+  min-height: 44px;
   padding: 0.78rem 1.15rem;
   border: 1px solid transparent;
   border-radius: 10px;
@@ -564,6 +565,7 @@ a.noteTitle:hover {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
+  min-height: 44px;
   margin-top: 0.65rem;
   padding: 0.8rem 1.15rem;
   border-radius: 10px;

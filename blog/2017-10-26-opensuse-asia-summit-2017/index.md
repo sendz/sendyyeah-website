@@ -50,7 +50,7 @@ I also give people who participate in my talks a GNOME cap and GNOME Indonesia T
 
 We ended 2nd day of summit with worries because a typhoon heading to Tokyo at midnight, so we are packed and heading to hotel as soon as possible after dinner at SuraBaya (again) and met up with Andreas Farber.
 
-### Conclusion
+## Conclusion
 
 What I love in summit is
 
@@ -70,7 +70,7 @@ The event is not ended here, we have city tour on 3rd day, visited Hinode Pier, 
 
 > Thank you openSUSE, and all Sponsors to make this summit happens every year.
 
-### Important Links
+## Important Links
 
 - [openSUSE Asia Summit 2017 Flickr Group](https://www.flickr.com/groups/3727654@N21/)
 - [openSUSE Asia Summit 2017 Conference Page](https://events.opensuse.org/conference/summitasia17)

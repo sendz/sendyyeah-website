@@ -33,7 +33,7 @@ export const CookiesConsent = () => {
 
   return (
     <div className={styles.wrapper}>
-      <div className={styles.card} role="dialog" aria-label="Cookie consent">
+      <div className={styles.card} role="region" aria-label="Cookie consent">
         <h2 className={styles.title}>Cookies</h2>
         {cookiesConsentCookie && (
           <p className={styles.text}>

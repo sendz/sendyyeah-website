@@ -150,7 +150,7 @@ export default function AboutPage(): JSX.Element {
             <div className={styles.container}>
               <header className={styles.sectionHeader}>
                 <p className={styles.sectionLabel}>
-                  <span>01</span>
+                  <span aria-hidden="true">01</span>
                   What I do
                 </p>
                 <h2 className={styles.sectionTitle}>Two sides of the same habit</h2>
@@ -179,7 +179,7 @@ export default function AboutPage(): JSX.Element {
             <div className={styles.container}>
               <header className={styles.sectionHeader}>
                 <p className={styles.sectionLabel}>
-                  <span>02</span>
+                  <span aria-hidden="true">02</span>
                   How I work
                 </p>
                 <h2 className={styles.sectionTitle}>A few things I keep coming back to</h2>
@@ -187,7 +187,9 @@ export default function AboutPage(): JSX.Element {
               <div className={styles.principleGrid}>
                 {principles.map((principle) => (
                   <article className={styles.principle} key={principle.number}>
-                    <p className={styles.principleNumber}>{principle.number}</p>
+                    <p className={styles.principleNumber} aria-hidden="true">
+                      {principle.number}
+                    </p>
                     <h3 className={styles.principleTitle}>{principle.title}</h3>
                     <p className={styles.principleText}>{principle.text}</p>
                   </article>
@@ -201,7 +203,7 @@ export default function AboutPage(): JSX.Element {
               <div className={styles.timelineLayout}>
                 <div className={styles.timelineIntro}>
                   <p className={styles.sectionLabel}>
-                    <span>03</span>
+                    <span aria-hidden="true">03</span>
                     Background
                   </p>
                   <h2 className={styles.sectionTitle}>A short version</h2>
@@ -256,7 +258,7 @@ export default function AboutPage(): JSX.Element {
               <div className={styles.contactCard}>
                 <div>
                   <p className={styles.sectionLabel}>
-                    <span>04</span>
+                    <span aria-hidden="true">04</span>
                     Say hello
                   </p>
                   <h2 className={styles.contactTitle}>Let&apos;s make something.</h2>

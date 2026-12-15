@@ -20,6 +20,8 @@ export const DotsContainer = ({
   return (
     <div
       className="grid-container"
+      role="group"
+      aria-label="Dots. Find the dot that has a different color."
       style={{
         padding: 4,
         width: "auto",
@@ -36,6 +38,7 @@ export const DotsContainer = ({
         <Dot
           disabled={disabled}
           key={index}
+          label={`Dot ${index + 1}`}
           baseColor={colors[index]}
           onClick={() => validateIfDifferent(index)}
         />
