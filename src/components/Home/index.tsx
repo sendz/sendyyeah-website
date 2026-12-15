@@ -254,7 +254,7 @@ export default function Home() {
               <div className={styles.aboutText}>
                 <p>
                   I like making things that are useful, easy to understand, and
-                  a little playful — whether that&apos;s an interface used by
+                  a little playful, whether that&apos;s an interface used by
                   thousands of people or a 40% keyboard that fits in a small bag.
                 </p>
                 <p>
