@@ -31,13 +31,6 @@ function BlogListPageContent(props) {
   const { metadata, items, sidebar } = props;
   return (
     <BlogLayout sidebar={sidebar}>
-      <header className="blog-list-header">
-        <h1>Writing</h1>
-        <p>
-          Notes on frontend development, open source, keyboards, and things I
-          learn along the way.
-        </p>
-      </header>
       <BlogPostItems items={items} />
       <BlogListPaginator metadata={metadata} />
     </BlogLayout>
