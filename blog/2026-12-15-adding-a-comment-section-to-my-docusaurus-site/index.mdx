@@ -16,10 +16,9 @@ but failed, and moved to [Facebook Comments](https://developers.facebook.com/pro
 and I haven't integrate anything yet ever since. Today, I tried to create the comments section!
 
 
-Since I hosted the web page in Cloudflare Pages, the solutions should be simple and exist in Cloudflare ecosystem. The comment form sends requests to a small API running on 
-Cloudflare Pages Functions and the comments are stored in D1 Database. For handling spam and bot check, I use Cloudflare Turnstile.
-
-I wanted to keep a few things simple, comments should live next to the post, the site should not need a separate server, and visitor emails should not be exposed anywhere.
+I have migrated the web page from Vercel to Cloudflare Pages, and I think the solutions should be simple and exist in Cloudflare ecosystem. The comment form sends requests to a small 
+API running on Cloudflare Pages Functions and the comments are stored in D1 Database. For handling spam and bot check, I can use Cloudflare Turnstile for simple solutions.
+So I can keep a few things simple, comments should live next to the post, the site should not need a separate server.
 
 ## What the comment section does
 
