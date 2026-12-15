@@ -1,0 +1,150 @@
+---
+layout: post
+title: Adding a comment section to my Docusaurus site
+type: post
+date: 2026-12-15 21:00:00 +07:00
+published: true
+categories: [web, cloudflare]
+tags: [docusaurus, cloudflare, d1, turnstile, comments]
+authors: sendy
+comments: true
+description: How I added a discussion section to a static Docusaurus site with Cloudflare Pages Functions, D1, and Turnstile.
+---
+
+Since I migrated my blog from WordPress into static-generated website, adding comment form for discussion is a bit challenging. I tried to integrate [Disqus](https://disqus.com/) on Jekyll
+but failed, and moved to [Facebook Comments](https://developers.facebook.com/products/social-plugins/comments) and survive until I moved to [Docusaurus](https://docusaurus.io/),
+and I haven't integrate anything yet ever since. Today, I tried to create the comments section!
+
+
+Since I hosted the web page in Cloudflare Pages, the solutions should be simple and exist in Cloudflare ecosystem. The comment form sends requests to a small API running on 
+Cloudflare Pages Functions and the comments are stored in D1 Database. For handling spam and bot check, I use Cloudflare Turnstile.
+
+I wanted to keep a few things simple, comments should live next to the post, the site should not need a separate server, and visitor emails should not be exposed anywhere.
+
+## What the comment section does
+
+A visitor can fill in four fields,
+
+- Name
+- Email, used to generate a Gravatar and never published
+- Website URL, optional and become link to the Name
+- Comment
+
+If a visitor provides a website URL, their name becomes a link to that URL. There is no separate backlink under the comment. The link uses `rel="nofollow ugc noopener noreferrer"` 
+and opens in a new tab. URLs are normalized on the server, and only `http` and `https` are accepted.
+
+Since the email are being used to get Gravatar image, the email are stored in MD5 format, and the raw email text are never stored anywhere.
+
+Replies work with a Reply button and the new comment stores the parent comment ID. The API returns a flat list, then the frontend turns it into a nested comments.
+Indentation stops after three levels so deep threads do not squeeze the text on mobile. Deeper replies still stay under the right parent and show a small “Replying to” label.
+
+Comments are published right away as I did not add moderation for the first version, but the database already has a `status` column for it so I can tweak or add dashboard
+to do moderation later.
+
+## Where comments appear
+
+I did not want comments to be enabled everywhere by default. Blog posts are the main place for discussion, so comments are enabled there unless the post says otherwise
+
+```yaml
+comments: false
+```
+
+Docs pages work the other way. Comments stay hidden unless the frontmatter says
+
+```yaml
+comments: true
+```
+
+Project pages such as the Euy and Euis keyboards are custom TSX pages, so they do not have Markdown frontmatter. To enable comments there, I can add the component directly
+
+```tsx
+<Comments />
+```
+
+The component uses the current pathname as the page ID, so the same page always loads the same thread.
+
+For Docusaurus, the blog and docs footers are swizzled. The blog footer checks `isBlogPostPage` and `metadata.frontMatter.comments !== false`. 
+The docs footer checks `metadata.frontMatter.comments === true`. The project pages simply render `<Comments />` where comments should go.
+
+## How the pieces fit
+
+The flow looks like this:
+
+1. The browser loads existing comments with `GET /api/comments?page=...`.
+2. A new comment is sent with `POST /api/comments`.
+3. The Pages Function validates the input, checks Turnstile, checks the parent comment, and applies the rate limit.
+4. The comment is inserted into D1 and returned to the browser.
+5. The frontend adds it to the list without reloading the page.
+
+The database table is small enough to show here:
+
+```sql
+CREATE TABLE IF NOT EXISTS comments (
+  id TEXT PRIMARY KEY,
+  page_id TEXT NOT NULL,
+  parent_id TEXT,
+  name TEXT NOT NULL,
+  email_hash TEXT NOT NULL,
+  website_url TEXT,
+  body TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'approved',
+  created_at TEXT NOT NULL,
+  ip_hash TEXT NOT NULL
+);
+```
+
+There are indexes on `(page_id, status, created_at)`, `parent_id`, and `(ip_hash, created_at)`. The last one supports the rate limit query.
+
+I store the visitor's URL in `website_url` and validate it with the `URL` constructor. If someone types `example.com`, the server adds `https://` before storing it. 
+Values with other protocols, such as `javascript:`, are rejected. The client also checks the URL before rendering the name as a link, just in case old or malformed 
+data gets into the database.
+
+## What the API checks
+
+The POST handler does a few checks before touching the database:
+
+- The request must be JSON and come from the same host.
+- The hidden honeypot field must stay empty.
+- Name, email, website URL, and comment lengths are limited.
+- The parent comment must exist and belong to the same page.
+- Each hashed IP can post up to five comments in ten minutes.
+- A Turnstile token must pass verification.
+
+The rate limit uses a salted SHA-256 hash of the visitor IP and the raw IP is not stored.
+
+For Turnstile, the browser gets the public site key at build time. The secret stays in Cloudflare Pages settings and is only read by the Pages Function. The server sends the token to Cloudflare's `siteverify` endpoint and checks three things: the verification succeeded, the action is `comment`, and the hostname matches the site handling the request.
+
+## Rendering comments safely
+
+All comment fields are rendered as React text. There is no `dangerouslySetInnerHTML` and no Markdown or HTML rendering for visitor comments. If someone submits `<script>alert(1)</script>`, the browser displays those characters as part of the comment instead of running them.
+
+Comments keep line breaks with `white-space: pre-wrap`. Names, comment text, and error messages are all plain strings. API errors are normalized before they reach React state, which also avoids rendering an error object by mistake.
+
+The reusable `Comments` component uses the same colours and fonts as the rest of the site. It has loading, empty, error, and submitting states. The form labels, error messages, reply banner, and status updates are connected to the inputs for keyboard and screen reader users.
+
+## Running it locally
+
+`npm start` now starts the full local setup with comments. The script creates a local `wrangler.toml` if one does not exist, applies the local D1 schema and migrations, builds the site, and runs `wrangler pages dev` at `http://localhost:8788`.
+
+If I only want the Docusaurus dev server without the API, I use:
+
+```bash
+npm run start:site
+```
+
+Local comments live in `.wrangler/state`. Deleting that folder resets the local database. Turnstile verification is skipped on localhost when no Turnstile secret is configured, so the comment form still works offline from Cloudflare.
+
+## Deploying to Cloudflare Pages
+
+The Pages project needs a D1 binding and a few settings:
+
+- `COMMENTS_DB`: D1 binding to the comments database.
+- `IP_HASH_SALT`: secret used for the IP hash.
+- `TURNSTILE_SITE_KEY`: public variable, available during the build.
+- `TURNSTILE_SECRET_KEY`: secret used by the Pages Function.
+
+Production and preview deployments can point to different databases while keeping the same binding name, `COMMENTS_DB`. I created a separate preview database so test comments do not end up on the live site. Environment variables and secrets also need to be added to the Preview environment, not only Production, and a new deployment is needed after changing bindings or variables.
+
+Two things caught me while setting this up. The local `wrangler.toml` uses a placeholder database ID, so running a remote Wrangler command while that file exists can fail with `Invalid uuid`. Moving the local config aside or replacing the ID with the real database UUID fixes it. The other one was the message `Comments are not configured yet.` on a preview deployment. It can mean either the `COMMENTS_DB` binding or the Turnstile secret is missing in that environment, and checking the GET endpoint first makes it easier to tell which one is missing.
+
+The comments on this post use the same setup. Feel free to leave a reply and test the reply button.
