@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "docusaurus": "docusaurus",
-    "start": "docusaurus start",
+    "start": "node scripts/start-comments.mjs",
+    "start:site": "docusaurus start",
     "build": "docusaurus build",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
@@ -20,6 +21,7 @@
     "@heroicons/react": "^2.0.18",
     "@mdx-js/react": "^3.0.0",
     "@vercel/analytics": "^1.1.1",
+    "blueimp-md5": "^2.19.0",
     "clsx": "^1.2.1",
     "prism-react-renderer": "^2.1.0",
     "react": "^18.2.0",
@@ -35,7 +37,8 @@
     "dotenv": "^16.3.1",
     "postcss": "^8.4.24",
     "tailwindcss": "^3.3.2",
-    "typescript": "~5.2.2"
+    "typescript": "~5.2.2",
+    "wrangler": "~4.48.0"
   },
   "browserslist": {
     "production": [

@@ -21,3 +21,6 @@ yarn-error.log*
 
 .idea
 .env
+.wrangler
+wrangler.toml
+.dev.vars

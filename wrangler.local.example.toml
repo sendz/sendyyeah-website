@@ -1,0 +1,11 @@
+# Local-only Wrangler configuration for testing Pages Functions with D1.
+# Copy this file to wrangler.toml before running `wrangler pages dev`.
+
+name = "sendyyeah-local"
+compatibility_date = "2025-11-09"
+pages_build_output_dir = "build"
+
+[[d1_databases]]
+binding = "COMMENTS_DB"
+database_name = "sendyyeah"
+database_id = "local-comments"
