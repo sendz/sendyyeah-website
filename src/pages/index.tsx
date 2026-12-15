@@ -1,32 +1,14 @@
 import React from "react";
-import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import Layout from "@theme/Layout";
-import { HeroComponent } from "../components/Hero";
-import { PortfolioWidget } from "../components/Portfolio";
-import { Footer } from "../components/Footer";
-import { TalksWidget } from "@site/src/components/Portfolio/Talks";
-import { PaperWidget } from "@site/src/components/Portfolio/Paper";
+import Home from "../components/Home";
 
-function HomepageHeader() {
-  return (
-    <HeroComponent />
-  );
-}
-
-export default function Home(): JSX.Element {
-  const { siteConfig } = useDocusaurusContext();
+export default function HomePage(): JSX.Element {
   return (
     <Layout
-      title={`Hello from ${siteConfig.title}`}
-      description="Description will go into a meta tag in <head />"
+      title="Frontend developer & keyboard maker"
+      description="Sendy is a web frontend developer and mechanical keyboard designer based in Indonesia. Explore selected projects, recent writing, talks, and ways to get in touch."
     >
-      <HomepageHeader />
-      <main>
-      <PortfolioWidget />
-      <PaperWidget />
-      <TalksWidget />
-      <Footer />
-      </main>
+      <Home />
     </Layout>
   );
 }
