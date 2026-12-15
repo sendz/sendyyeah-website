@@ -3,6 +3,7 @@ import {
   hashIp,
   normalizePageId,
   validateCommentPayload,
+  verifyTurnstileToken,
 } from "../_lib/comments.js";
 
 function json(data, status = 200, extraHeaders = {}) {
@@ -137,6 +138,60 @@ export async function onRequestPost({ request, env }) {
     validation.value;
 
   try {
+    const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+    const requestHostname = new URL(request.url).hostname.toLowerCase();
+    const isLocalHost =
+      requestHostname === "localhost" ||
+      requestHostname === "127.0.0.1" ||
+      requestHostname === "::1";
+
+    const turnstileSecret = [
+      env.TURNSTILE_SECRET_KEY,
+      env.TURNSTILE_SECRET,
+    ].find((value) => typeof value === "string" && value.trim());
+
+    if (!turnstileSecret && !isLocalHost) {
+      console.error("Turnstile secret key is not configured.");
+      return json({ error: "Comments are not configured yet." }, 500);
+    }
+
+    if (turnstileSecret) {
+      const turnstileToken =
+        typeof payload.turnstileToken === "string"
+          ? payload.turnstileToken.trim()
+          : "";
+
+      if (!turnstileToken) {
+        return json(
+          {
+            error: "Please complete the verification challenge.",
+            fields: {
+              turnstile: "Please complete the verification challenge.",
+            },
+          },
+          400
+        );
+      }
+
+      const verification = await verifyTurnstileToken({
+        token: turnstileToken,
+        secret: turnstileSecret.trim(),
+        remoteIp: ip,
+        requestHostname,
+        allowLocalhost: isLocalHost,
+      });
+
+      if (!verification.success) {
+        return json(
+          {
+            error: verification.error,
+            fields: { turnstile: verification.error },
+          },
+          400
+        );
+      }
+    }
+
     if (parentId) {
       const parent = await commentsDb
         .prepare("SELECT id, page_id FROM comments WHERE id = ? AND status = 'approved'")
@@ -154,7 +209,6 @@ export async function onRequestPost({ request, env }) {
       }
     }
 
-    const ip = request.headers.get("CF-Connecting-IP") || "unknown";
     const ipHash = await hashIp(ip, env.IP_HASH_SALT);
     const rateLimitCutoff = new Date(
       Date.now() - RATE_LIMIT.windowMs

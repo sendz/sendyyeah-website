@@ -159,6 +159,79 @@ export function validateCommentPayload(payload) {
   };
 }
 
+const TURNSTILE_VERIFY_URL =
+  "https://challenges.cloudflare.com/turnstile/v0/siteverify";
+
+export async function verifyTurnstileToken({
+  token,
+  secret,
+  remoteIp,
+  requestHostname,
+  allowLocalhost = false,
+}) {
+  const formData = new FormData();
+  formData.append("secret", secret);
+  formData.append("response", token);
+
+  if (remoteIp && remoteIp !== "unknown") {
+    formData.append("remoteip", remoteIp);
+  }
+
+  let result;
+  try {
+    const response = await fetch(TURNSTILE_VERIFY_URL, {
+      method: "POST",
+      body: formData,
+      signal: AbortSignal.timeout(5000),
+    });
+
+    if (!response.ok) {
+      console.error("Turnstile verification returned", response.status);
+      return {
+        success: false,
+        error: "Verification service is unavailable. Please try again.",
+      };
+    }
+
+    result = await response.json();
+  } catch (error) {
+    console.error("Turnstile verification request failed:", error);
+    return {
+      success: false,
+      error: "Verification service is unavailable. Please try again.",
+    };
+  }
+
+  if (!result || result.success !== true) {
+    return {
+      success: false,
+      error: "Verification failed. Please try again.",
+    };
+  }
+
+  if (result.action && result.action !== "comment") {
+    return {
+      success: false,
+      error: "Verification failed. Please try again.",
+    };
+  }
+
+  const verifiedHostname =
+    typeof result.hostname === "string" ? result.hostname.toLowerCase() : "";
+
+  if (
+    !allowLocalhost &&
+    (!verifiedHostname || verifiedHostname !== requestHostname.toLowerCase())
+  ) {
+    return {
+      success: false,
+      error: "Verification failed. Please try again.",
+    };
+  }
+
+  return { success: true, error: "" };
+}
+
 export async function hashIp(ip, salt) {
   const value = `${salt || "sendyyeah-comments-dev-salt"}:${ip || "unknown"}`;
   const digest = await crypto.subtle.digest(

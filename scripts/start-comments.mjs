@@ -90,13 +90,21 @@ if (
 
 run(isWindows ? "npm.cmd" : "npm", ["run", "build"]);
 
-runWrangler([
+const wranglerArgs = [
   "pages",
   "dev",
   "build",
   "--binding",
   `IP_HASH_SALT=${process.env.IP_HASH_SALT || "local-test"}`,
-  "--port",
-  port,
-  ...process.argv.slice(2),
-]);
+];
+
+const turnstileSecret =
+  process.env.TURNSTILE_SECRET_KEY || process.env.TURNSTILE_SECRET;
+
+if (turnstileSecret) {
+  wranglerArgs.push("--binding", `TURNSTILE_SECRET_KEY=${turnstileSecret}`);
+}
+
+wranglerArgs.push("--port", port, ...process.argv.slice(2));
+
+runWrangler(wranglerArgs);

@@ -370,6 +370,31 @@
   line-height: 1.55;
 }
 
+.turnstileField {
+  margin-top: 1.15rem;
+}
+
+.turnstileLabel {
+  margin: 0 0 0.45rem;
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.turnstileWidget {
+  min-height: 65px;
+  max-width: 100%;
+}
+
+.turnstileHint {
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1.5;
+}
+
 .honeypot {
   position: absolute;
   left: -9999px;

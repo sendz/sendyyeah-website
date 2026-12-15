@@ -35,7 +35,13 @@ The comment system runs on Cloudflare Pages Functions and stores data in D1.
 
 4. Add an `IP_HASH_SALT` secret in **Settings → Variables and Secrets**. A long random string is enough; it is only used to hash visitor IP addresses for rate limiting.
 
-5. Deploy the site as usual. Pages automatically picks up files in the `functions/` directory.
+5. Create a Cloudflare Turnstile widget for `sendyyeah.com` with action `comment`. Add:
+   - `TURNSTILE_SITE_KEY` as a normal environment variable. It is public and must be available during the Pages build.
+   - `TURNSTILE_SECRET_KEY` as a secret for the Pages Function.
+
+   Add both to Production and Preview if comments are enabled there.
+
+6. Deploy the site as usual. Pages automatically picks up files in the `functions/` directory.
 
 ## Local development
 
@@ -46,6 +52,8 @@ npm start
 ```
 
 The start script creates a local `wrangler.toml` if needed, applies the D1 schema locally, builds the static site, and serves it with Wrangler at `http://localhost:8788`. The local database persists in `.wrangler/state`.
+
+Turnstile verification is skipped for `localhost` when no Turnstile secret is configured. To test Turnstile locally, provide a test site key and secret in the environment before running `npm start`.
 
 To reset local comments, delete `.wrangler/state` and run `npm start` again.
 

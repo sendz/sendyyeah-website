@@ -1,6 +1,8 @@
 import React, { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useLocation } from "@docusaurus/router";
 import useBaseUrl from "@docusaurus/useBaseUrl";
+import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
+import { useColorMode } from "@docusaurus/theme-common";
 import styles from "./Comments.module.css";
 
 const LIMITS = {
@@ -12,6 +14,71 @@ const LIMITS = {
 };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const TURNSTILE_SCRIPT_ID = "cf-turnstile-script";
+const TURNSTILE_SCRIPT_URL =
+  "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+
+type TurnstileRenderOptions = {
+  sitekey: string;
+  action?: string;
+  theme?: "light" | "dark" | "auto";
+  callback?: (token: string) => void;
+  "expired-callback"?: () => void;
+  "timeout-callback"?: () => void;
+  "error-callback"?: () => void;
+};
+
+type TurnstileApi = {
+  render: (container: HTMLElement, options: TurnstileRenderOptions) => string;
+  remove: (widgetId?: string) => void;
+  reset: (widgetId?: string) => void;
+};
+
+declare global {
+  interface Window {
+    turnstile?: TurnstileApi;
+  }
+}
+
+let turnstileScriptPromise: Promise<void> | null = null;
+
+function loadTurnstileScript() {
+  if (typeof window === "undefined") {
+    return Promise.reject(new Error("Turnstile is unavailable."));
+  }
+
+  if (window.turnstile) {
+    return Promise.resolve();
+  }
+
+  if (!turnstileScriptPromise) {
+    turnstileScriptPromise = new Promise<void>((resolve, reject) => {
+      const existing = document.getElementById(TURNSTILE_SCRIPT_ID);
+
+      if (existing) {
+        existing.addEventListener("load", () => resolve());
+        existing.addEventListener("error", () => reject(new Error("Turnstile failed to load.")));
+        return;
+      }
+
+      const script = document.createElement("script");
+      script.id = TURNSTILE_SCRIPT_ID;
+      script.src = TURNSTILE_SCRIPT_URL;
+      script.async = true;
+      script.defer = true;
+      script.onload = () => resolve();
+      script.onerror = () => {
+        turnstileScriptPromise = null;
+        script.remove();
+        reject(new Error("Turnstile failed to load."));
+      };
+      document.head.appendChild(script);
+    });
+  }
+
+  return turnstileScriptPromise;
+}
 
 type CommentData = {
   id: string;
@@ -28,7 +95,10 @@ type CommentNode = CommentData & {
 };
 
 type FieldErrors = Partial<
-  Record<"name" | "email" | "websiteUrl" | "comment" | "parentId", string>
+  Record<
+    "name" | "email" | "websiteUrl" | "comment" | "parentId" | "turnstile",
+    string
+  >
 >;
 
 type ReplyTarget = {
@@ -80,6 +150,7 @@ function sanitizeFieldErrors(value: unknown): FieldErrors {
     "websiteUrl",
     "comment",
     "parentId",
+    "turnstile",
   ];
   const next: FieldErrors = {};
 
@@ -277,6 +348,10 @@ export default function Comments({ pageId }: CommentsProps) {
   const reactId = useId().replace(/:/g, "");
   const idPrefix = `comments-${reactId}`;
   const currentPageId = normalizePageId(pageId ?? location.pathname);
+  const { siteConfig } = useDocusaurusContext();
+  const { colorMode } = useColorMode();
+  const turnstileSiteKey =
+    (siteConfig.customFields?.turnstileSiteKey as string | undefined) || "";
 
   const [comments, setComments] = useState<CommentData[]>([]);
   const [loadState, setLoadState] = useState<"loading" | "ready" | "error">(
@@ -295,8 +370,100 @@ export default function Comments({ pageId }: CommentsProps) {
   const [formError, setFormError] = useState("");
   const [statusMessage, setStatusMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileError, setTurnstileError] = useState("");
+  const [turnstileLoading, setTurnstileLoading] = useState(false);
 
   const commentRef = useRef<HTMLTextAreaElement>(null);
+  const turnstileContainerRef = useRef<HTMLDivElement>(null);
+  const turnstileWidgetRef = useRef<string | null>(null);
+
+  function resetTurnstile() {
+    setTurnstileToken("");
+    setTurnstileError("");
+
+    if (window.turnstile && turnstileWidgetRef.current) {
+      try {
+        window.turnstile.reset(turnstileWidgetRef.current);
+      } catch {
+        // The widget can be removed already during navigation.
+      }
+    }
+  }
+
+  useEffect(() => {
+    if (!turnstileSiteKey) {
+      return;
+    }
+
+    let cancelled = false;
+    setTurnstileToken("");
+    setTurnstileError("");
+    setTurnstileLoading(true);
+
+    loadTurnstileScript()
+      .then(() => {
+        if (
+          cancelled ||
+          !turnstileContainerRef.current ||
+          !window.turnstile
+        ) {
+          return;
+        }
+
+        const widgetId = window.turnstile.render(
+          turnstileContainerRef.current,
+          {
+            sitekey: turnstileSiteKey,
+            action: "comment",
+            theme: colorMode === "dark" ? "dark" : "light",
+            callback: (token) => {
+              setTurnstileToken(token);
+              setTurnstileError("");
+              setErrors((current) => ({
+                ...current,
+                turnstile: undefined,
+              }));
+            },
+            "expired-callback": () => {
+              setTurnstileToken("");
+            },
+            "timeout-callback": () => {
+              setTurnstileToken("");
+            },
+            "error-callback": () => {
+              setTurnstileToken("");
+              setTurnstileError(
+                "Verification failed. Please try again."
+              );
+            },
+          }
+        );
+
+        turnstileWidgetRef.current = widgetId;
+        setTurnstileLoading(false);
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setTurnstileLoading(false);
+          setTurnstileError(
+            "Unable to load verification. Please refresh the page and try again."
+          );
+        }
+      });
+
+    return () => {
+      cancelled = true;
+      if (window.turnstile && turnstileWidgetRef.current) {
+        try {
+          window.turnstile.remove(turnstileWidgetRef.current);
+        } catch {
+          // The widget can be removed already during navigation.
+        }
+      }
+      turnstileWidgetRef.current = null;
+    };
+  }, [turnstileSiteKey, colorMode]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -395,6 +562,10 @@ export default function Comments({ pageId }: CommentsProps) {
       nextErrors.comment = `Comment must be ${LIMITS.commentMax} characters or fewer.`;
     }
 
+    if (turnstileSiteKey && !turnstileToken) {
+      nextErrors.turnstile = "Please complete the verification challenge.";
+    }
+
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
       setFormError("Please check the highlighted fields.");
@@ -421,6 +592,7 @@ export default function Comments({ pageId }: CommentsProps) {
           websiteUrl: trimmedWebsiteUrl || null,
           comment: trimmedComment,
           honeypot,
+          turnstileToken: turnstileSiteKey ? turnstileToken : undefined,
         }),
       });
 
@@ -436,6 +608,9 @@ export default function Comments({ pageId }: CommentsProps) {
           )
         );
         setStatusMessage("Your comment could not be posted.");
+        if (turnstileSiteKey) {
+          resetTurnstile();
+        }
         return;
       }
 
@@ -444,6 +619,9 @@ export default function Comments({ pageId }: CommentsProps) {
           "Your comment was sent, but the response could not be read. Please refresh the page."
         );
         setStatusMessage("Your comment may have been posted.");
+        if (turnstileSiteKey) {
+          resetTurnstile();
+        }
         return;
       }
 
@@ -466,10 +644,16 @@ export default function Comments({ pageId }: CommentsProps) {
       setErrors({});
       setFormError("");
       setHoneypot("");
+      if (turnstileSiteKey) {
+        resetTurnstile();
+      }
       setStatusMessage(wasReply ? "Reply posted." : "Comment posted.");
     } catch {
       setFormError("Network error. Please check your connection and try again.");
       setStatusMessage("Your comment could not be posted.");
+      if (turnstileSiteKey) {
+        resetTurnstile();
+      }
     } finally {
       setSubmitting(false);
     }
@@ -710,6 +894,26 @@ export default function Comments({ pageId }: CommentsProps) {
             )}
           </div>
         </div>
+
+        {turnstileSiteKey && (
+          <div className={styles.turnstileField}>
+            <p className={styles.turnstileLabel}>Verification</p>
+            <div
+              ref={turnstileContainerRef}
+              className={styles.turnstileWidget}
+            />
+            {turnstileLoading && (
+              <p className={styles.turnstileHint} role="status">
+                Loading verification...
+              </p>
+            )}
+            {(errors.turnstile || turnstileError) && (
+              <p className={styles.fieldError} role="alert">
+                {errors.turnstile || turnstileError}
+              </p>
+            )}
+          </div>
+        )}
 
         <div className={styles.honeypot} aria-hidden="true">
           <label htmlFor={`${idPrefix}-honeypot`}>
