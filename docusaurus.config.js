@@ -32,6 +32,8 @@ const config = {
 
   customFields: {
     gtmId: process.env.GOOGLE_TAG_MANAGER_ID,
+    turnstileSiteKey:
+      process.env.TURNSTILE_SITE_KEY || process.env.TURNSTILE_KEY || '',
   },
 
   presets: [
