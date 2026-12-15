@@ -130,8 +130,9 @@ html[data-theme="dark"] {
    Base
    ========================================================================== */
 
-html {
+html:root {
   background-color: var(--bg);
+  color: var(--ink);
   scroll-behavior: smooth;
 }
 
