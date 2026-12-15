@@ -14,3 +14,16 @@
 .dot::after {
     content: " ";
 }
+
+.dot:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.game-status {
+    min-height: 1.5em;
+    margin: 0.75rem 0 0;
+    color: var(--accent);
+    font-size: 0.95rem;
+    font-weight: 600;
+}

@@ -650,6 +650,28 @@ pre.prism-code > code {
    Blog
    ========================================================================== */
 
+.blog-list-header {
+  margin-bottom: clamp(1.75rem, 4vw, 2.5rem);
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.blog-list-header h1 {
+  margin: 0 0 0.55rem;
+  color: var(--ink);
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.blog-list-header p {
+  max-width: 38rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
 .blog-list-page article {
   padding: clamp(1.4rem, 3.5vw, 2.25rem);
   border: 1px solid var(--line);
@@ -721,6 +743,54 @@ pre.prism-code > code {
   margin-bottom: 0.25rem;
   font-size: clamp(2rem, 4vw, 2.9rem);
   letter-spacing: -0.04em;
+}
+
+.blog-archive-hero {
+  padding: clamp(2.5rem, 5vw, 3.5rem) 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.blog-archive-hero .hero__title {
+  margin: 0 0 0.35rem;
+  color: var(--ink);
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  letter-spacing: -0.04em;
+}
+
+.blog-archive-hero .hero__subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.blog-archive-main h2 {
+  color: var(--ink);
+  font-size: 1.4rem;
+  letter-spacing: -0.02em;
+}
+
+.blog-archive-main ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.blog-archive-main li {
+  margin: 0.65rem 0;
+  line-height: 1.6;
+}
+
+.blog-archive-main a {
+  color: var(--ink);
+  font-size: 0.92rem;
+  text-decoration: none;
+}
+
+.blog-archive-main a:hover {
+  color: var(--accent);
+  text-decoration: underline;
 }
 
 .blog-list-page aside,

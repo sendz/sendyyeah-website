@@ -20,7 +20,7 @@ Awalnya saya ogah-ogahan pergi ke [LibreOffice Conference 2018](https://www.libr
 
 Saya juga tidak mengirimkan proposal pada saat Call for Paper, karena alasan tersebut di atas. Tapi saya sempat curhat kenapa tidak ada dukungan markdown di LibreOffice Writer? Padahal bisa lebih mudah untuk membuat dokumen sederhana.
 
-### Akhirnya Berangkat Juga
+## Akhirnya Berangkat Juga
 
 Dua minggu sebelum acara, saya dapat kabar kalau [Endless](https://endlessos.com/) mau jadi sponsor di acara tersebut, dan saya jadi tertarik untuk mewakili buat jaga stand di LOCI2018. Dibantu oleh istri saya, saya bikin budgeting dan beliau yang kirim ke pihak Endless. Akhirnya saya bisa ke Surabaya dibayarin.
 
@@ -30,7 +30,7 @@ Saya tiba hari Sabtu pagi, setelah mampir ke penginapan untuk mandi, lalu saya b
 
 _Foto dari Rifki Affandi_
 
-### Makan Malam
+## Makan Malam
 
 Tempat awal yang kami tuju adalah Food Festival, tapi setibanya di tempat, di sana sangat bising dan saya yakin tidak akan bisa berkonsentrasi makan di sana, dan akhirnya Pak Ahmad Haris mengundang kami untuk makan ke Prima Rasa. Yaudah berangkat, paling juga 4L.
 
@@ -40,13 +40,13 @@ Setibanya di Prima Rasa ternyata banyak orang, semua panitia dan pembicara seper
 
 _Foto dari Edwin Zakaria_
 
-### Kesimpulan
+## Kesimpulan
 
 Pada acara tersebut, saya sadar bahwa acara seperti ini adalah tempat untuk kumpul bareng, bertemu kembali teman-teman yang biasa terpisah jarak, bukan cuma karena ada acara, karena jarang sekali ada kesempatan buat kumpul bareng teman saya yang gak beretika bernama [Ahmad Haris](https://twitter.com/princeofgiri) ini.
 
 Tapi yakin, kalau sudah semeja di tempat makan, semua terasa lebih baik dan menyenangkan, seperti saya yang mendadak diajak makan malam di Restoran Prima Rasa di Surabaya.
 
-### Terima Kasih
+## Terima Kasih
 
 Akhir tulisan ini, saya mengucapkan terima kasih kepada LibreOffice Indonesia yang sudah menyelenggarakan acara ini dan traktir-traktir, semua sponsor yang membantu mensukseskan acara, semua tim panitia, pembicara, peserta, pengunjung booth kami di Endless dan GNOME ID, semua yang tidak bisa saya sebutkan namanya. Terima kasih Endless.
 
@@ -54,7 +54,7 @@ Akhir tulisan ini, saya mengucapkan terima kasih kepada LibreOffice Indonesia ya
 
 _Foto dari Si Tidy_
 
-### Sponsor Makan Malam
+## Sponsor Makan Malam
 
 Makan Malam hari Sabtu dipersembahkan oleh LibreOffice Indonesia.
 

@@ -13,16 +13,11 @@ const config = {
   tagline: 'Web frontend developer and mechanical keyboard maker based in Indonesia.',
   favicon: 'img/favicon.ico',
 
-  // Set the production url of your site here
-  url: 'https://your-docusaurus-test-site.com',
-  // Set the /<baseUrl>/ pathname under which your site is served
-  // For GitHub pages deployment, it is often '/<projectName>/'
+  url: 'https://sendyyeah.com',
   baseUrl: '/',
 
-  // GitHub pages deployment config.
-  // If you aren't using GitHub pages, you don't need these.
-  organizationName: 'facebook', // Usually your GitHub org/user name.
-  projectName: 'docusaurus', // Usually your repo name.
+  organizationName: 'sendz',
+  projectName: 'sendyyeah-website',
 
   onBrokenLinks: 'throw',
   onBrokenMarkdownLinks: 'warn',
@@ -66,8 +61,19 @@ const config = {
         disableSwitch: false,
         respectPrefersColorScheme: true,
       },
-      // Replace with your project's social card
-      image: 'img/docusaurus-social-card.jpg',
+      image: 'img/social-card.jpg',
+      metadata: [
+        { name: 'author', content: 'Sendy Aditya Suryana' },
+        {
+          name: 'keywords',
+          content:
+            'Sendy Aditya Suryana, frontend developer, web developer, mechanical keyboards, keyboard designer, Indonesia, Gojek, Keyboard Kasep',
+        },
+        { property: 'og:type', content: 'website' },
+        { property: 'og:site_name', content: 'Sendy' },
+        { name: 'twitter:site', content: '@sendyyeah' },
+        { name: 'twitter:creator', content: '@sendyyeah' },
+      ],
       navbar: {
         title: 'Sendy',
         // logo: {
@@ -89,6 +95,10 @@ const config = {
               {
                 label: 'Euy 40 Keyboard',
                 to: '/euy-keyboard',
+              },
+              {
+                label: 'Euis 40 Keyboard',
+                to: '/euis-keyboard',
               }
             ]
           },

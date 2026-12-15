@@ -69,7 +69,7 @@ export default function Dotsy() {
 
   return (
     <Layout title="Dotsy" description="Find a dot with different color than others.">
-      <div
+      <main
         style={{
           display: 'flex',
           justifyContent: 'center',
@@ -96,16 +96,19 @@ export default function Dotsy() {
             validateIfDifferent={validateIfDifferent}
             warning={warning}
           />
+          <p className="game-status" role="status" aria-live="polite">
+            {warning ? "That dot matches another one. Try again." : ""}
+          </p>
           {retries === 0 && (
           <div className="my-16 flex flex-row gap-8">
             <a className="daisy-btn daisy-btn-accent twitter-share-button"
-               href={`https://twitter.com/intent/tweet?text=I%20scored%20${score}%20at%20Dotsy%20by%20%40SENDYYeah%2C%20try%20here%20https%3A%2F%2Fwww.sendyyeah.com%2Fthe-lazy-projects%2Fdotsy%20%21`} target="_blank">
+               href={`https://twitter.com/intent/tweet?text=I%20scored%20${score}%20at%20Dotsy%20by%20%40SENDYYeah%2C%20try%20here%20https%3A%2F%2Fsendyyeah.com%2Fthe-lazy-projects%2Fdotsy%20%21`} target="_blank" rel="noopener noreferrer">
               Tweet</a>
-            <button className="daisy-btn daisy-btn-primary" onClick={reset}>Play Again</button>
+            <button type="button" className="daisy-btn daisy-btn-primary" onClick={reset}>Play Again</button>
           </div>
           )}
         </div>
-      </div>
+      </main>
     </Layout>
   )
 }
