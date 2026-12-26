@@ -11,6 +11,8 @@ comments: true
 description: Debloat Headunit Android Orca 9988 lama dan pasang Open Headunit untuk mengaktifkan Android Auto
 ---
 
+![Android Auto dengan Google Maps](./_assets/19-android-auto-dengan-maps.jpg)
+
 Saya membeli headunit Android merek ORCA ini di Juli 2022, saat itu yang kepikiran hanya butuh Google Maps buat 
 navigasi, jadi merasa belum perlu teknologi canggih seperti Apple Carplay atau Android Auto, dan harga headunit
 yang sudah dilengkapi Carplay + Android Auto harganya lebih mahal saat itu. Beberapa tahun berlalu, penyakit android 
@@ -194,7 +196,7 @@ Sementara ini saya pakai Google Maps di Android Auto untuk navigasi online, dan 
 
 Tidak seperti headunit non-Android, rata-rata Headunit android yang beredar di pasaran memiliki desain yang sama, deckless (tidak memiliki deck CD/DVD/Kaset), hanya layar dan tombol _capacitive_, tidak ada port USB di depan, hanya disediakan kabel pigtail USB yang dicolok lewat belakang unitnya.
 
-Sebelumnya, saya simpan kabel USB itu di dalam laci dashboard, karena akan jarang saya pakai pikir saya waktu itu, namun saat saya sudah mulai menggunakan AA Bridge dengan kabel, meninggalkan smartphone di dalam laci selama perjalanan mungkin bukan hal yang nyaman, dan menyimpannya di luar laci membuat kabel USB terjepit pintu laci selama perjalanan, dan sudah memakan koran 1 kabel rusak.
+Sebelumnya, saya simpan kabel USB itu di dalam laci dashboard, karena akan jarang saya pakai pikir saya waktu itu, namun saat saya sudah mulai menggunakan AA Bridge dengan kabel, meninggalkan smartphone di dalam laci selama perjalanan mungkin bukan hal yang nyaman, dan menyimpannya di luar laci membuat kabel USB terjepit pintu laci selama perjalanan, dan sudah memakan korban 1 kabel rusak.
 
 Ide saya adalah melubangi tombol dummy untuk airbag yang ada di dashboard Kia Rio UB, tapi sayang juga kalau harus melubangi plastik, akhirnya buka Fusion 360, desain untuk 2 lubang USB, cetak dengan bahan PETG. Meski tidak akurat, tapi lumayan lah.
 
@@ -206,4 +208,8 @@ Ide saya adalah melubangi tombol dummy untuk airbag yang ada di dashboard Kia Ri
 
 *Hasil cetak dengan bahan PETG*
 
-Akhirnya selesai
+## Akhirnya Selesai
+
+Sekarang tidak perlu lagi install AA Bridge di beberapa smartphone, karena server Android Auto sudah dipasang di headunit dengan bantuan aplikasi Open Headunit.
+
+![Pair dengan Samsung A32 yang lama nganggur](./_assets//18-pair-a32.jpg)
